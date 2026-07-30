@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "uniforms": [
+    "endFlashIntensity",
+    "worldTime",
+    "sunPosition",
+    "moonPosition",
+    "dayNightMix",
+    "rainStrength",
+    "skyColor",
+    "fogColor",
+    "isEyeInWater",
+    "eyeBrightnessSmooth",
+    "vxViewProjInv",
+    "vxProj",
+    "vxProjInv",
+    "vxModelViewInv",
+    "vxModelView",
+    "viewWidth",
+    "viewHeight",
+    "vxRenderDistance",
+    "nightVision",
+    "pixelSizeX",
+    "pixelSizeY",
+    "blindness",
+    "frameTimeCounter",
+    "cameraPosition",
+    "taaOffsetVX"
+#if SR_ENABLE
+    ,"SRJitterOffset"
+  ],
+  "renderScale":[SR_RENDER_SCALE_FACTOR],
+  "useViewportDims": true,
+  "taaOffset": "{return SRJitterOffset * vec2(pixelSizeX, pixelSizeY) * 2.0 * vec2(1.0, -1.0);}",
+#else
+  ],
+  "taaOffset": "{return taaOffsetVX;}",
+#endif
+  "samplers": {
+    "gaux1": "sampler2D",
+    "gaux4": "sampler2D",
+    "noisetex": "sampler2D",
+    "vxDepthTexTrans": "sampler2D"
+  },
+  "opaqueDrawBuffers": [1, 4],
+  "translucentDrawBuffers": [1]
+}
